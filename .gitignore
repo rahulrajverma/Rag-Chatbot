@@ -8,5 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
-Data
+Data/
 .vscode
+faiss_index/index.faiss
+faiss_index/index.pkl

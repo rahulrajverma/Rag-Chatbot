@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 from langchain_community.document_loaders import TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings  
 from langchain_community.vectorstores import FAISS
 
 
@@ -65,7 +65,7 @@ def chunk_documents(documents: list, chunk_size: int = 1000, chunk_overlap: int 
     return chunks
 
 
-def create_faiss_index(chunks: list, embedding_model: str = "all-MiniLM-L6-v2", index_name: str = "faiss_index") -> FAISS:
+def create_faiss_index(chunks: list, embedding_model: str = "all-MiniLM-L6-v2", index_name: str = "vecter_db") -> FAISS:
     """
     Create a FAISS vector store from document chunks.
     
@@ -95,8 +95,8 @@ def create_faiss_index(chunks: list, embedding_model: str = "all-MiniLM-L6-v2", 
 
 def upload_data_to_faiss(
     data_folder: str = "Data",
-    chunk_size: int = 1000,
-    chunk_overlap: int = 200,
+    chunk_size: int = 100,
+    chunk_overlap: int = 20,
     embedding_model: str = "all-MiniLM-L6-v2",
     index_name: str = "faiss_index"
 ) -> FAISS:
@@ -140,19 +140,3 @@ if __name__ == "__main__":
         embedding_model="all-MiniLM-L6-v2",  
         index_name="faiss_index" 
     )
-    
-    # Example: Search the FAISS index
-    print("\n" + "=" * 60)
-    print("Testing the vector store...")
-    print("=" * 60)
-    
-    query = "list of students"
-    results = vector_store.similarity_search(query, k=3)
-    
-    print(f"\nQuery: '{query}'\n")
-    
-    print("Top 3 results:")
-    for i, result in enumerate(results, 1):
-        # print(f"\n{i}. Source: {result.metadata.get('source', 'Unknown')}")
-        print(f"   Content: {result.page_content[:150]}...")
-        print(f"   Similarity Score: {result.metadata.get('similarity_score', 'N/A')}")
